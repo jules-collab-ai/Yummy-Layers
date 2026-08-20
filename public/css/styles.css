@@ -1,0 +1,142 @@
+:root {
+  --ink: #231F1D;
+  --ink-soft: #5A5250;
+  --sky: #00AEED;
+  --sky-deep: #0090C7;
+  --cream: #FBF1E6;
+  --blush: #F4E1D2;
+  --card: #FFFFFF;
+  --danger: #C4443A;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--cream); font-family: 'Manrope', sans-serif; color: var(--ink); }
+button { font-family: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--sky); outline-offset: 2px; }
+
+.yl-app { min-height: 100vh; position: relative; padding-bottom: 0; }
+.yl-app.has-cart { padding-bottom: 84px; }
+.yl-serif { font-family: 'Fraunces', serif; }
+
+.yl-header {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--ink); color: var(--cream);
+  padding: 10px 18px; display: flex; align-items: center; justify-content: space-between;
+  box-shadow: 0 2px 12px rgba(35,31,29,0.25);
+}
+.yl-brand { display: flex; align-items: center; gap: 10px; }
+.yl-logo-img { width: 42px; height: 42px; border-radius: 50%; background: var(--cream); object-fit: cover; }
+.yl-wordmark { font-family: 'Fraunces', serif; font-style: italic; font-weight: 600; font-size: 21px; color: var(--sky); line-height: 1.1; }
+.yl-tagline { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blush); margin-top: 1px; }
+.yl-cart-btn { position: relative; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 9px 12px; color: var(--cream); display: flex; align-items: center; gap: 6px; transition: background 0.15s ease; }
+.yl-cart-btn:hover { background: rgba(255,255,255,0.18); }
+.yl-cart-badge { position: absolute; top: -6px; right: -6px; background: var(--sky); color: var(--ink); font-size: 11px; font-weight: 800; border-radius: 999px; min-width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
+
+.yl-hero { padding: 28px 20px 22px; text-align: center; }
+.yl-hero-eyebrow { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sky-deep); font-weight: 700; }
+.yl-hero h1 { font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(26px, 6vw, 34px); margin: 8px 0 10px; color: var(--ink); line-height: 1.15; }
+.yl-hero p { color: var(--ink-soft); font-size: 14.5px; max-width: 420px; margin: 0 auto 18px; line-height: 1.55; }
+
+.yl-social-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.yl-social-btn { display: inline-flex; border-radius: 50%; box-shadow: 0 3px 10px rgba(35,31,29,0.15); transition: transform 0.15s ease; line-height: 0; }
+.yl-social-btn:hover { transform: translateY(-2px); }
+
+.yl-cats { display: flex; gap: 8px; overflow-x: auto; padding: 4px 18px 14px; scrollbar-width: none; }
+.yl-cats::-webkit-scrollbar { display: none; }
+.yl-cat-pill { flex: 0 0 auto; display: flex; align-items: center; gap: 6px; padding: 9px 15px; border-radius: 999px; border: 1.5px solid var(--blush); background: var(--card); color: var(--ink); font-size: 13px; font-weight: 700; white-space: nowrap; transition: all 0.15s ease; }
+.yl-cat-pill.active { background: var(--ink); border-color: var(--ink); color: var(--sky); }
+.yl-cat-pill svg { flex: 0 0 auto; }
+
+.yl-grid { padding: 6px 18px 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 14px; }
+.yl-card { background: var(--card); border-radius: 16px; overflow: hidden; border: 1px solid rgba(35,31,29,0.08); box-shadow: 0 3px 10px rgba(35,31,29,0.06); display: flex; flex-direction: column; }
+.yl-card-stripes { display: flex; height: 8px; }
+.yl-card-stripes span { flex: 1; }
+.yl-card-body { padding: 13px 13px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.yl-card-name { font-family: 'Fraunces', serif; font-weight: 600; font-size: 15.5px; color: var(--ink); line-height: 1.25; }
+.yl-card-unit { font-size: 11.5px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.04em; }
+.yl-card-note { font-size: 12px; color: var(--ink-soft); margin-top: 1px; line-height: 1.4; }
+.yl-card-price { font-family: 'Fraunces', serif; font-weight: 600; font-size: 16px; color: var(--sky-deep); margin-top: 6px; }
+
+.yl-qty-row { margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.yl-stepper { display: flex; align-items: center; gap: 8px; }
+.yl-step-btn { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--blush); background: var(--cream); display: flex; align-items: center; justify-content: center; color: var(--ink); }
+.yl-step-val { min-width: 16px; text-align: center; font-weight: 700; font-size: 13.5px; }
+.yl-add-btn { background: var(--ink); color: var(--sky); border: none; border-radius: 8px; padding: 7px 11px; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+.yl-add-btn:hover { background: #38312e; }
+
+.yl-bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 35; background: var(--ink); color: var(--cream); padding: 13px 18px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 -4px 16px rgba(35,31,29,0.25); }
+.yl-bottom-bar b { font-family: 'Fraunces', serif; color: var(--sky); }
+.yl-bottom-btn { background: var(--sky); color: var(--ink); border: none; border-radius: 999px; padding: 10px 18px; font-weight: 800; font-size: 13.5px; display: flex; align-items: center; gap: 6px; }
+
+.yl-overlay { position: fixed; inset: 0; background: rgba(35,31,29,0.5); z-index: 40; display: flex; align-items: flex-end; justify-content: center; }
+.yl-overlay.yl-center { align-items: center; padding: 16px; }
+.yl-drawer { background: var(--cream); width: 100%; max-width: 480px; border-radius: 20px 20px 0 0; max-height: 88vh; overflow-y: auto; padding: 18px 18px 22px; position: relative; }
+.yl-drawer.yl-modal { border-radius: 20px; max-height: 92vh; }
+.yl-drawer-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.yl-drawer-head h2 { font-family: 'Fraunces', serif; font-size: 20px; color: var(--ink); font-weight: 600; margin: 0; }
+.yl-close-btn { background: var(--card); border: 1px solid var(--blush); border-radius: 999px; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; color: var(--ink); flex: 0 0 auto; }
+
+.yl-empty { text-align: center; padding: 30px 10px; color: var(--ink-soft); font-size: 14px; }
+
+.yl-line-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--blush); }
+.yl-line-name { font-weight: 700; font-size: 13.5px; color: var(--ink); }
+.yl-line-sub { font-size: 11.5px; color: var(--ink-soft); }
+.yl-line-price { font-weight: 700; font-size: 13px; color: var(--sky-deep); white-space: nowrap; }
+
+.yl-total-row { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0 6px; font-family: 'Fraunces', serif; }
+.yl-total-row b { font-size: 19px; color: var(--ink); }
+
+.yl-form { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.yl-form label { font-size: 12px; font-weight: 700; color: var(--ink); display: block; margin-bottom: 4px; }
+.yl-form input, .yl-form textarea, .yl-form select { width: 100%; border: 1.5px solid var(--blush); background: var(--card); border-radius: 10px; padding: 10px 11px; font-size: 13.5px; font-family: inherit; color: var(--ink); }
+.yl-form input:focus, .yl-form textarea:focus, .yl-form select:focus { border-color: var(--sky); }
+.yl-fulfill-row { display: flex; gap: 8px; }
+.yl-fulfill-opt { flex: 1; text-align: center; padding: 9px; border-radius: 10px; border: 1.5px solid var(--blush); background: var(--card); font-size: 13px; font-weight: 700; color: var(--ink); }
+.yl-fulfill-opt.active { background: var(--ink); border-color: var(--ink); color: var(--sky); }
+
+.yl-send-btn { margin-top: 16px; width: 100%; background: var(--sky); color: var(--ink); border: none; border-radius: 12px; padding: 14px; font-weight: 800; font-size: 14.5px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.yl-send-btn:disabled { opacity: 0.45; }
+.yl-send-hint { font-size: 11.5px; color: var(--ink-soft); text-align: center; margin-top: 8px; }
+
+.yl-footer { padding: 26px 20px 30px; text-align: center; background: var(--ink); color: var(--blush); margin-top: 10px; }
+.yl-footer .yl-wordmark { color: var(--sky); margin-bottom: 6px; }
+.yl-footer-links { display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: 12.5px; }
+.yl-footer-link { display: inline-flex; align-items: center; gap: 6px; color: var(--blush); text-decoration: none; }
+.yl-footer-link:hover { color: var(--sky); }
+.yl-admin-link { background: none; border: none; color: rgba(244,225,210,0.55); display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; margin-top: 16px; }
+.yl-admin-link:hover { color: var(--sky); }
+
+.yl-pw-box { text-align: center; }
+.yl-pw-box p { font-size: 13px; color: var(--ink-soft); margin: 4px 0 14px; }
+.yl-pw-box input { width: 100%; border: 1.5px solid var(--blush); border-radius: 10px; padding: 10px 11px; font-size: 14px; text-align: center; }
+.yl-pw-error { color: var(--danger); font-size: 12px; margin-top: 6px; }
+
+.yl-admin-toolbar { display: flex; gap: 8px; margin-bottom: 4px; }
+.yl-admin-toolbar button { flex: 1; }
+.yl-ghost-btn { background: var(--card); border: 1.5px solid var(--blush); border-radius: 10px; padding: 9px; font-weight: 700; font-size: 12.5px; color: var(--ink); display: flex; align-items: center; justify-content: center; gap: 6px; }
+.yl-ghost-btn:hover { border-color: var(--sky); }
+
+.yl-admin-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--blush); }
+.yl-admin-row-main { flex: 1; min-width: 0; }
+.yl-admin-row-cat { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--sky-deep); font-weight: 700; }
+.yl-admin-row-name { font-weight: 700; font-size: 13.5px; color: var(--ink); }
+.yl-admin-row-sub { font-size: 11.5px; color: var(--ink-soft); }
+.yl-icon-btn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--blush); background: var(--card); display: flex; align-items: center; justify-content: center; color: var(--ink); flex: 0 0 auto; }
+.yl-icon-btn:hover { border-color: var(--sky); }
+.yl-icon-btn.yl-danger { color: var(--danger); }
+.yl-icon-btn.yl-danger.yl-confirm { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+.yl-section-label { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-soft); margin: 18px 0 4px; }
+.yl-save-error { color: var(--danger); font-size: 12px; margin-top: 6px; }
+.yl-spinner-note { text-align: center; padding: 30px 10px; color: var(--ink-soft); font-size: 13.5px; }
+
+/* The classes above set `display` directly, which has the same CSS
+   specificity as the browser's built-in [hidden] rule and can win on
+   source order — silently breaking JS-toggled hidden state. These rules
+   are more specific than the ones above, so hidden reliably wins. */
+.yl-overlay[hidden],
+.yl-bottom-bar[hidden],
+.yl-cart-badge[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

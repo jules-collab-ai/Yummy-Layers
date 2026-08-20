@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yummy Layers — Custom Cakes, Kampala</title>
+<meta name="description" content="Browse Yummy Layers' cakes, cupcakes, slices, cakesicles and cookies, and order straight to WhatsApp." />
+<link rel="icon" type="image/png" href="/assets/favicon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,450;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+<div class="yl-app" id="app">
+
+  <header class="yl-header">
+    <div class="yl-brand">
+      <img class="yl-logo-img" src="/assets/logo.png" alt="Yummy Layers logo" />
+      <div>
+        <div class="yl-wordmark">Yummy Layers</div>
+        <div class="yl-tagline">Just Dough It</div>
+      </div>
+    </div>
+    <button class="yl-cart-btn" id="cartBtn" aria-label="View order">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span class="yl-cart-badge" id="cartBadge" hidden>0</span>
+    </button>
+  </header>
+
+  <section class="yl-hero">
+    <div class="yl-hero-eyebrow">Handmade · Baked to order</div>
+    <h1>Every celebration deserves<br/>another layer.</h1>
+    <p>Browse our cakes and sweet treats, build your order, and send it straight to us on WhatsApp — no account needed.</p>
+    <div class="yl-social-row" id="socialRow"></div>
+  </section>
+
+  <nav class="yl-cats" id="catNav" aria-label="Menu categories"></nav>
+
+  <section class="yl-grid" id="productGrid"></section>
+
+  <footer class="yl-footer">
+    <div class="yl-wordmark">Yummy Layers</div>
+    <div style="font-size:12.5px">Custom cakes, cupcakes, slices, cakesicles &amp; cookies — Kampala, Uganda</div>
+    <div class="yl-footer-links" id="footerLinks"></div>
+    <button class="yl-admin-link" id="adminLink">
+      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      Admin
+    </button>
+  </footer>
+
+  <div class="yl-bottom-bar" id="bottomBar" hidden>
+    <span id="bottomBarText"></span>
+    <button class="yl-bottom-btn" id="bottomBarBtn">
+      View order
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    </button>
+  </div>
+
+  <!-- Order drawer -->
+  <div class="yl-overlay" id="orderOverlay" hidden>
+    <div class="yl-drawer" id="orderDrawer" tabindex="-1">
+      <div class="yl-drawer-head">
+        <h2>Your order</h2>
+        <button class="yl-close-btn" id="orderCloseBtn" aria-label="Close order">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="orderBody"></div>
+    </div>
+  </div>
+
+  <!-- Admin password gate -->
+  <div class="yl-overlay yl-center" id="pwOverlay" hidden>
+    <div class="yl-drawer yl-modal" style="max-width:340px">
+      <div class="yl-drawer-head">
+        <h2>Admin access</h2>
+        <button class="yl-close-btn" id="pwCloseBtn" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="yl-pw-box">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#0090C7" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <p>Enter the admin password to manage the menu.</p>
+        <input type="password" id="pwInput" placeholder="Password" autocomplete="current-password" />
+        <div class="yl-pw-error" id="pwError" hidden>That password isn't right. Try again.</div>
+        <button class="yl-send-btn" style="margin-top:14px" id="pwSubmitBtn">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin panel -->
+  <div class="yl-overlay yl-center" id="adminOverlay" hidden>
+    <div class="yl-drawer yl-modal" style="max-width:480px">
+      <div class="yl-drawer-head">
+        <h2>Manage menu</h2>
+        <div style="display:flex; gap:8px">
+          <button class="yl-close-btn" id="adminLogoutBtn" aria-label="Log out">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          </button>
+          <button class="yl-close-btn" id="adminCloseBtn" aria-label="Close admin panel">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="adminBody"></div>
+    </div>
+  </div>
+
+</div>
+<script src="/js/icons.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
